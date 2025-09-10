@@ -80,7 +80,7 @@
           </div>
           <h4 class="fw-bold">Páginas Informativas</h4>
           <p>Diseñamos sitios rápidos y elegantes para mostrar tu marca con impacto.</p>
-          <button class="btn btn-accent mt-3" data-modal="modalServicios">Ver más</button>
+          <button class="btn btn-accent mt-3" data-modal="modal1">Ver más</button>
         </div>
       </div>
 
@@ -92,7 +92,7 @@
           </div>
           <h4 class="fw-bold">Sitios de Servicios</h4>
           <p>Creamos páginas atractivas con secciones dinámicas para empresas modernas.</p>
-          <button class="btn btn-accent mt-3" data-modal="modalServicios">Explorar</button>
+          <button class="btn btn-accent mt-3" data-modal="modal2">Explorar</button>
         </div>
       </div>
 
@@ -104,7 +104,7 @@
           </div>
           <h4 class="fw-bold">Software Personalizado</h4>
           <p>Aplicaciones a la medida con tecnología de última generación.</p>
-          <button class="btn btn-accent mt-3" data-modal="modalServicios">Descubrir</button>
+          <button class="btn btn-accent mt-3" data-modal="modal3">Descubrir</button>
         </div>
       </div>
     </div>
@@ -167,35 +167,55 @@
     </div>
   </section>
 
-
-
-
-
-
-
-
-
-  <!-- Modal de servicio de nosotros -->
-<div id="modalServicios" class="modal-overlay">
+<!-- Modal 1 -->
+<div id="modal1" class="modal-overlay">
   <div class="modal-content">
     <button class="modal-close">&times;</button>
-
-    <div class="modal-body">
-      <img src="img/softwr.jpg" alt="Servicios" class="modal-img">
-
-      <h3 class="fw-bold">Contáctanos</h3>
-      <p class="text-muted">Ofrecemos planes desde <b>$300.000</b> COP para páginas informativas y a medida según tus necesidades.</p>
-
-      <div class="modal-actions">
-        <a href="https://mail.google.com/mail/u/0/#inbox" class="btn btn-accent">✉ Email</a>
-        <a href="https://wa.me/573003857922" target="_blank" class="btn btn-accent">💬 WhatsApp</a>
-      </div>
+    <h3>🌐 Páginas Informativas</h3>
+    <img src="img/num1.jpg" class="modal-img" alt="Página informativa">
+    <p>Diseños profesionales desde <b>$300.000 COP</b></p>
+    <p><i class="bi bi-envelope"></i> cedronvelasquezj@gmail.com</p>
+    <p><i class="bi bi-phone"></i> +57 300 385 7922</p>
+    <div class="modal-actions">
+      <a href="#" class="btn btn-accent">Contratar</a>
     </div>
   </div>
 </div>
 
+<!-- Modal 2 -->
+<div id="modal2" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+    <h3>🏪 Sitios de Servicios</h3>
+    <img src="img/num2.jpg" class="modal-img" alt="Sitios de servicios">
+    <p>Proyectos dinámicos desde <b>$600.000 COP</b></p>
+    <p><i class="bi bi-envelope"></i> cedronvelasquezj@gmail.com</p>
+    <p><i class="bi bi-phone"></i> +57 300 385 7922</p>
+    <div class="modal-actions">
+      <a href="#" class="btn btn-accent">Solicitar</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal3" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+    <h3>⚙️ Software Personalizado</h3>
+    <img src="img/num3.jpg" class="modal-img" alt="Software personalizado">
+    <p>Aplicaciones a la medida desde <b>$1.000.000 COP</b></p>
+    <p><i class="bi bi-envelope"></i> cedronvelasquezj@gmail.com</p>
+    <p><i class="bi bi-phone"></i> +57 300 385 7922</p>
+    <div class="modal-actions">
+      <a href="#" class="btn btn-accent">Agendar cita</a>
+    </div>
+  </div>
+</div>
+
+
+
 <script>
-  // Abrir modal
+// Abrir modal
 document.querySelectorAll('[data-modal]').forEach(btn => {
   btn.addEventListener('click', () => {
     const modalId = btn.getAttribute('data-modal');
@@ -216,6 +236,7 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
     if (e.target === overlay) overlay.style.display = 'none';
   });
 });
+
 
 </script>
 
