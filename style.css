@@ -1,0 +1,336 @@
+ 
+ :root{
+      --bg:#0b0b0c;
+      --card:#131316;
+      --ink:#eaeaea;
+      --muted:#9aa0a6;
+      --brand-1:#000000;
+      --brand-2:#2b2b2b;
+      --brand-3:#3a003f; /* morado oscuro */
+      --accent:#8a2be2; /* morado vibrante para detalles */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      line-height:1.5;
+    }
+    /* Header / Menú */
+    header{
+      position:sticky; top:0; z-index:50;
+      background: linear-gradient(90deg, var(--brand-1), var(--brand-2), var(--brand-3));
+      border-bottom:1px solid #1d1d21;
+      backdrop-filter:saturate(120%) blur(4px);
+    }
+    .nav{
+      max-width:1100px; margin:0 auto; padding: .75rem 1rem;
+      display:flex; align-items:center; gap:1rem;
+    }
+    .brand{font-weight:800; letter-spacing:.2px}
+    .brand b{color:#fff}
+    .brand span{color:#bdbdbd}
+    .spacer{flex:1}
+    .links{display:flex; gap:.75rem; align-items:center}
+    .links a{
+      color:#e8e8ee; text-decoration:none; padding:.5rem .8rem; border-radius:999px; font-weight:600;
+    }
+    .links a:hover{background:rgba(255,255,255,.06)}
+    .links a.active{background:rgba(138,43,226,.18); outline:1px solid rgba(138,43,226,.35)}
+    .menu-btn{display:none; background:transparent; border:0; color:var(--ink); font-size:1.25rem}
+
+    /* Hero */
+    .hero{
+      min-height:60vh; display:grid; place-items:center; text-align:center;
+      background: radial-gradient(1000px 500px at 50% 0%, rgba(138,43,226,.15), transparent 60%),
+                  linear-gradient(180deg, #101014 0%, #0b0b0c 60%);
+      padding: 4rem 1rem 3rem;
+    }
+    .hero h1{font-size: clamp(2rem, 3.6vw, 3rem); margin:.2rem 0 .6rem}
+    .hero p{color:var(--muted); margin:0}
+    
+
+    /* Secciones */
+    section{padding: 4rem 1rem}
+    .container{max-width:1100px; margin:0 auto}
+    h2.section-title{font-size: clamp(1.4rem, 2.6vw, 2rem); margin:0 0 1rem}
+    .section-sub{color:var(--muted); margin-top:.25rem}
+
+    /* Sobre nosotros: galería */
+    .gallery{display:grid; grid-template-columns: repeat(12, 1fr); gap:12px}
+    .gallery img{
+      width:100%; height:100%; object-fit:cover; border-radius:18px;
+      display:block; aspect-ratio: 4/3; filter:saturate(1.05) contrast(1.05);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+      transform: translateY(20px); opacity:0; /* estado inicial para anime */
+    }
+    /* layout responsivo */
+    .g1{grid-column: span 6}
+    .g2{grid-column: span 3}
+    .g3{grid-column: span 3}
+    .g4{grid-column: span 4}
+    .g5{grid-column: span 4}
+    .g6{grid-column: span 4}
+    @media (max-width: 900px){
+      .g1,.g2,.g3,.g4,.g5,.g6{grid-column: span 6}
+    }
+    @media (max-width: 560px){
+      .g1,.g2,.g3,.g4,.g5,.g6{grid-column: span 12}
+    }
+
+    /* Precios */
+    .prices{display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; align-items:stretch}
+    .price-card{
+      grid-column: span 3; background: var(--card); border-radius:20px; padding:1.25rem;
+      border:1px solid #1d1d21; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      position:relative; overflow:hidden; transform: translateY(24px); opacity:0; /* para anime */
+    }
+    .price-card:before{
+      content:""; position:absolute; inset: -2px; border-radius:22px; padding:1px;
+      background: linear-gradient(120deg, rgba(138,43,226,.7), rgba(255,255,255,.05), rgba(138,43,226,.3));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .price-title{font-weight:800; margin:.25rem 0}
+    .price-desc{color:var(--muted); font-size:.95rem; min-height:3.8em}
+    .price-value{font-size:1.75rem; font-weight:900; letter-spacing:.3px; margin:.6rem 0 .2rem}
+    .badge{display:inline-block; font-size:.75rem; padding:.25rem .55rem; border-radius:999px; background:rgba(138,43,226,.2); border:1px solid rgba(138,43,226,.45)}
+    .disclaimer{color:var(--muted); font-size:.8rem; margin-top:1rem}
+    @media (max-width: 1100px){
+      .price-card{grid-column: span 6}
+    }
+    @media (max-width: 600px){
+      .price-card{grid-column: span 12}
+    }
+
+    /* Contacto simple */
+    .contact{
+      background: linear-gradient(180deg, #0f0f13 0%, #0b0b0c 100%);
+      border-top:1px solid #1d1d21;
+    }
+    .contact-card{
+      background: var(--card); border:1px solid #1d1d21; border-radius:20px; padding:1.25rem; display:grid; gap:.5rem;
+      max-width:800px; margin:0 auto;
+    }
+
+    /* Mobile menu */
+    @media (max-width: 860px){
+      .menu-btn{display:block}
+      .links{position:fixed; right:1rem; top:64px; background:#111114; border:1px solid #1d1d21; padding:.5rem; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.35);
+        display:none; flex-direction:column; width:min(260px, calc(100% - 2rem));
+      }
+      .links.open{display:flex}
+      .links a{padding:.7rem .9rem}
+    }
+
+
+    /* Fondo vistoso */
+#servicios {
+  background: linear-gradient(135deg, #0b0b0c, #2b2b2b, #3a003f);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de partículas flotando */
+#servicios::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(138,43,226,0.15) 20%, transparent 70%);
+  animation: rotateBg 20s linear infinite;
+}
+
+@keyframes rotateBg {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
+/* Fondo vistoso */
+#servicios {
+  background: linear-gradient(135deg, var(--bg), var(--brand-2), var(--brand-3));
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+/* Efecto animado en el fondo */
+#servicios::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(138,43,226,0.15) 20%, transparent 70%);
+  animation: rotateBg 25s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotateBg {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Título con degradado de acento */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: var(--ink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1;
+  position: relative;
+}
+
+/* Texto secundario */
+#servicios p {
+  color: var(--muted);
+}
+
+/* Cards con efecto glass */
+.service-card {
+  background: rgba(19, 19, 22, 0.9); /* var(--card) con transparencia */
+  border-radius: 20px;
+  border: 2px solid rgba(138, 43, 226, 0.3); /* var(--accent) */
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+  padding: 12px;
+  margin: 8px;
+}
+
+.service-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  border-color: var(--accent);
+  box-shadow: 0 15px 30px rgba(138, 43, 226, 0.4);
+}
+
+/* Iconos */
+.icon {
+  color: var(--accent);
+  transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.service-card:hover .icon {
+  transform: rotate(15deg) scale(1.2);
+  color: var(--ink);
+}
+
+/* Botones */
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent), var(--brand-3));
+  border: none;
+  color: var(--ink);
+  border-radius: 30px;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(90deg, var(--brand-3), var(--accent));
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+  color: var(--ink);
+}
+
+/* Barra inferior de adorno */
+.highlight-bar {
+  height: 5px;
+  width: 200px;
+  margin: auto;
+  background: linear-gradient(90deg, var(--accent), var(--brand-3));
+  border-radius: 10px;
+  animation: pulseBar 2s infinite alternate;
+}
+
+@keyframes pulseBar {
+  0% { transform: scaleX(1); opacity: 0.7; }
+  100% { transform: scaleX(1.3); opacity: 1; }
+}
+
+
+/* Estilos del modal  */
+
+/* Fondo del modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Caja del modal */
+.modal-content {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  border: 1px solid var(--brand-3);
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Imagen dentro del modal */
+.modal-img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+}
+
+/* Botón cerrar */
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--accent);
+}
+
+/* Botones dentro del modal */
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.modal-actions .btn-accent {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Animación */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+

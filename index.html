@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ágora Digital Solutions | Creacion de sitios web</title>
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MENÚ -->
+ <header>
+  <nav class="nav" aria-label="Principal">
+    <div class="brand" aria-label="Ágora Digital Solutions">
+      <b>Ágora</b> <span>Digital</span> Solutions
+    </div>
+    <div class="spacer"></div>
+    
+    <!-- Botón responsive -->
+    <button class="menu-btn" aria-expanded="false" aria-controls="menuLinks" title="Abrir menú">
+      ☰
+    </button>
+    
+    <!-- Links de navegación -->
+    <div id="menuLinks" class="links">
+      <a href="#inicio" data-link>Inicio</a>
+      <a href="#sobre-nosotros" data-link>Sobre nosotros</a>
+      <a href="#servicios" data-link>Servicios</a>
+      <a href="#precios" data-link>Precios</a>
+      <a href="#contacto" data-link>Contáctanos</a>
+    </div>
+  </nav>
+</header>
+
+
+  <!-- INICIO / HERO -->
+  <section id="inicio" class="hero">
+    <div class="container">
+      <h1>Impulsamos tu presencia digital</h1>
+      <p>Webs modernas, efectivas y a tu medida.</p>
+      <p> En Ágora Digital transformamos ideas en experiencias digitales. Creamos
+        páginas web modernas, accesibles y diseñadas a la medida de cada cliente, 
+        ayudando a potenciar su presencia en el mundo digital.</p>
+    </div>
+  </section>
+
+
+
+  <!-- SOBRE NOSOTROS (galería con anime.js al hacer scroll) -->
+  <section id="sobre-nosotros">
+    <div class="container">
+      <h2 class="section-title">Sobre nosotros</h2>
+      <p class="section-sub">Equipo ágil y cercano. Construimos sitios y experiencias digitales con foco en resultados.</p>
+      <div class="gallery" aria-label="Galería de nuestro trabajo">
+        <img class="g1" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Desarrollo web en computadora" loading="lazy" />
+        <img class="g2" src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1200&auto=format&fit=crop" alt="Colaboración en equipo" loading="lazy" />
+        <img class="g3" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Revisión de diseño" loading="lazy" />
+        <img class="g4" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="UX Research" loading="lazy" />
+        <img class="g5" src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=1200&auto=format&fit=crop" alt="Marketing digital con redes sociales" loading="lazy" />
+        <img class="g6" src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980?q=80&w=1200&auto=format&fit=crop" alt="Lanzamiento de producto" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+
+<!-- Sección Nuestros Servicios -->
+<section id="servicios" class="py-5 text-light">
+  <div class="container text-center">
+    <!-- Título con animación -->
+    <h2 class="fw-bold mb-3 section-title">🚀 Nuestros Servicios</h2>
+    <p class="text-muted mb-5">Soluciones digitales modernas, dinámicas y hechas a tu medida</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <div class="service-card glass p-4 shadow-lg h-100">
+          <div class="icon mb-3">
+            <i class="bi bi-laptop fs-1"></i>
+          </div>
+          <h4 class="fw-bold">Páginas Informativas</h4>
+          <p>Diseñamos sitios rápidos y elegantes para mostrar tu marca con impacto.</p>
+          <button class="btn btn-accent mt-3" data-modal="modalServicios">Ver más</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <div class="service-card glass p-4 shadow-lg h-100">
+          <div class="icon mb-3">
+            <i class="bi bi-shop-window fs-1"></i>
+          </div>
+          <h4 class="fw-bold">Sitios de Servicios</h4>
+          <p>Creamos páginas atractivas con secciones dinámicas para empresas modernas.</p>
+          <button class="btn btn-accent mt-3" data-modal="modalServicios">Explorar</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <div class="service-card glass p-4 shadow-lg h-100">
+          <div class="icon mb-3">
+            <i class="bi bi-gear-wide-connected fs-1"></i>
+          </div>
+          <h4 class="fw-bold">Software Personalizado</h4>
+          <p>Aplicaciones a la medida con tecnología de última generación.</p>
+          <button class="btn btn-accent mt-3" data-modal="modalServicios">Descubrir</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra: barra animada -->
+    <div class="highlight-bar mt-5"></div>
+  </div>
+</section>
+
+
+
+
+  <!-- PRECIOS (resaltados + contador con anime.js) -->
+  <section id="precios">
+    <div class="container">
+      <h2 class="section-title">Precios</h2>
+      <p class="section-sub">Valores base de referencia. Se ajustan según alcance y necesidades.</p>
+      <div class="prices">
+        <article class="price-card" aria-label="Precio página informativa">
+          <span class="badge">Página informativa</span>
+          <h3 class="price-title">Sitio de presentación</h3>
+          <p class="price-desc">Hasta 4 secciones (Inicio, Sobre, Servicios, Contacto). Diseño responsive.</p>
+          <div class="price-value" data-target="400000">$0</div>
+          <small class="disclaimer">Desde • Incluye configuración básica SEO.</small>
+        </article>
+        <article class="price-card" aria-label="Precio prestación de servicios">
+          <span class="badge">Prestación de servicios</span>
+          <h3 class="price-title">Catálogo y formularios</h3>
+          <p class="price-desc">Módulos de servicios, testimonios, FAQ y llamadas a la acción.</p>
+          <div class="price-value" data-target="700000">$0</div>
+          <small class="disclaimer">Desde • Integraciones a medida opcionales.</small>
+        </article>
+        <article class="price-card" aria-label="Precio marketing">
+          <span class="badge">Marketing</span>
+          <h3 class="price-title">Landing + Pauta</h3>
+          <p class="price-desc">Landing optimizada para campañas. Configuración inicial de analytics y píxeles.</p>
+          <div class="price-value" data-target="900000">$0</div>
+          <small class="disclaimer">Desde • Gestión mensual de pauta opcional.</small>
+        </article>
+        <article class="price-card" aria-label="Precio software personalizado">
+          <span class="badge">Software personalizado</span>
+          <h3 class="price-title">A medida</h3>
+          <p class="price-desc">Desarrollo de funcionalidades específicas, paneles y flujos personalizados.</p>
+          <div class="price-value" data-target="1200000">$0</div>
+          <small class="disclaimer">Desde • Incluye arquitectura y QA básicos.</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact">
+    <div class="container">
+      <h2 class="section-title">Contáctanos</h2>
+      <div class="contact-card">
+        <div><strong>Email:</strong> cedronvelasquezj@gmail.com</div>
+        <div><strong>whatsapp:</strong> 3003857922</div>
+        <div style="color:var(--muted); font-size:.9rem">Horario: Lun–Sáb • 9:00–18:00 (GMT-5)</div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+  <!-- Modal de servicio de nosotros -->
+<div id="modalServicios" class="modal-overlay">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+
+    <div class="modal-body">
+      <img src="img/softwr.jpg" alt="Servicios" class="modal-img">
+
+      <h3 class="fw-bold">Contáctanos</h3>
+      <p class="text-muted">Ofrecemos planes desde <b>$300.000</b> COP para páginas informativas y a medida según tus necesidades.</p>
+
+      <div class="modal-actions">
+        <a href="https://mail.google.com/mail/u/0/#inbox" class="btn btn-accent">✉ Email</a>
+        <a href="https://wa.me/573003857922" target="_blank" class="btn btn-accent">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Abrir modal
+document.querySelectorAll('[data-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const modalId = btn.getAttribute('data-modal');
+    document.getElementById(modalId).style.display = 'flex';
+  });
+});
+
+// Cerrar modal
+document.querySelectorAll('.modal-close').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.closest('.modal-overlay').style.display = 'none';
+  });
+});
+
+// Cerrar al hacer click fuera del modal
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.style.display = 'none';
+  });
+});
+
+</script>
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
